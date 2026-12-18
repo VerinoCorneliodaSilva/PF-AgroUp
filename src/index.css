@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest-50: #eff6f1;
+  --color-forest-100: #d9eadf;
+  --color-forest-200: #b3d3bf;
+  --color-forest-300: #83b496;
+  --color-forest-400: #4f8f68;
+  --color-forest-500: #2e7350;
+  --color-forest-600: #1f5e40;
+  --color-forest-700: #184c34;
+  --color-forest-800: #123c29;
+  --color-forest-900: #0d2e20;
+  --color-forest-950: #071c13;
+
+  --color-leaf-50: #f3f8ec;
+  --color-leaf-100: #e4f0d4;
+  --color-leaf-200: #c9e1aa;
+  --color-leaf-300: #a6cd78;
+  --color-leaf-400: #86b74f;
+  --color-leaf-500: #69a034;
+  --color-leaf-600: #518027;
+  --color-leaf-700: #3f6321;
+
+  --color-canvas: #f4f5f1;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-stone-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: var(--color-leaf-200);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-forest-500);
+    outline-offset: 2px;
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  isolation: isolate;
+  z-index: 0;
+  background: #e8ebe4;
+}
+.leaflet-div-icon.agro-pin {
+  background: transparent;
+  border: none;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes agro-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.agro-pulse {
+  animation: agro-pulse 1.8s ease-out infinite;
+}
+
+@keyframes agro-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.agro-in {
+  animation: agro-in 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agro-pulse,
+  .agro-in {
+    animation: none;
+  }
+}
